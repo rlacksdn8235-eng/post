@@ -16,7 +16,7 @@ interface PostDetailResponse {
   createdAt: string;
 }
 
-const API_BASE = '/api/post';
+const API_BASE = 'http://localhost:8080/api/post';
 
 function App() {
   const [posts, setPosts] = useState<PostResponse[]>([]);
@@ -33,7 +33,7 @@ function App() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [writer, setWriter] = useState('');
-  
+
   // mode
   const [mode, setMode] = useState<'list' | 'create' | 'detail' | 'edit'>('list');
 
@@ -151,15 +151,15 @@ function App() {
                 ))}
               </ul>
               <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginTop: '20px' }}>
-                <button 
-                  disabled={currentPage === 0} 
+                <button
+                  disabled={currentPage === 0}
                   onClick={() => setCurrentPage(prev => Math.max(0, prev - 1))}
                   style={{ padding: '8px 16px', cursor: currentPage === 0 ? 'not-allowed' : 'pointer' }}>
                   Previous
                 </button>
                 <span style={{ padding: '8px' }}>Page {currentPage + 1} of {Math.max(1, totalPages)}</span>
-                <button 
-                  disabled={currentPage >= totalPages - 1 || totalPages === 0} 
+                <button
+                  disabled={currentPage >= totalPages - 1 || totalPages === 0}
                   onClick={() => setCurrentPage(prev => Math.min(totalPages - 1, prev + 1))}
                   style={{ padding: '8px 16px', cursor: currentPage >= totalPages - 1 || totalPages === 0 ? 'not-allowed' : 'pointer' }}>
                   Next
